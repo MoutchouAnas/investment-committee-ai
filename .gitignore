@@ -1,0 +1,120 @@
+# ---------------------------------------------------------------------------
+# Secrets & local configuration (never commit)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+.envrc
+secrets/
+*.secret
+*.secrets
+credentials*.json
+service-account*.json
+client_secret*.json
+token.json
+
+# Keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.gpg
+*.asc
+
+# ---------------------------------------------------------------------------
+# User inputs & generated outputs (may contain confidential business plans)
+# ---------------------------------------------------------------------------
+private_inputs/
+inputs/
+outputs/
+reports/
+logs/
+*.log
+*.pdf
+!examples/synthetic/**/*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xlsx
+*.xls
+*.key.json
+
+# Local databases / caches
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+.cache/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+ENV/
+.python-version
+pip-wheel-metadata/
+dist/
+build/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+.installed.cfg
+MANIFEST
+
+# Test / lint / type caches & coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+junit*.xml
+
+# ---------------------------------------------------------------------------
+# Editors / OS / temp files
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.code-workspace
+*.sublime-*
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+tmp/
+temp/
+.ipynb_checkpoints/

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
+<title>Investment Committee — saas_b2b_solid.md</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --good: #059669;
+  --warn: #d97706;
+  --bad: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+.hero-main { flex: 1 1 460px; }
+.hero h1 { margin: 0 0 8px; font-size: 1.55rem; letter-spacing: -0.02em; }
+.meta-row {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+.verdict-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-top: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.alert-danger { background: #fef2f2; border: 2px solid #dc2626; color: #7f1d1d; }
+.alert-danger h2 { color: #991b1b; border-bottom-color: #fecaca; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-weight: 600;
+  color: var(--muted);
+  background: #f1f5f9;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-track {
+  width: 120px;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+}
+.bar-fill { height: 100%; border-radius: 999px; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.b-pass { background: #dcfce7; color: #166534; }
+.b-warn { background: #fef3c7; color: #92400e; }
+.b-fail { background: #fee2e2; color: #991b1b; }
+.b-na { background: #f1f5f9; color: #64748b; }
+.cit-badge {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin-left: 4px;
+  cursor: help;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.heatmap { width: auto; min-width: 320px; }
+.heatmap th, .heatmap td { text-align: center; padding: 8px 12px; border: 1px solid var(--border); }
+.hm-crit { background: #fee2e2; color: #991b1b; font-weight: 700; }
+.hm-high { background: #ffedd5; color: #9a3412; font-weight: 700; }
+.hm-med { background: #fef9c3; color: #854d0e; font-weight: 600; }
+.hm-low { background: #dcfce7; color: #166534; }
+.debate-round { border-left: 4px solid var(--accent); padding-left: 14px; margin-bottom: 16px; }
+.prep-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #fcfdff;
+}
+.prep-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.flip-box {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+footer { margin-top: 28px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+@media print {
+  body { background: #ffffff; }
+  .container { max-width: 100%; padding: 0; }
+  .card, .hero { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="hero">
+<div class="hero-main">
+<span class="verdict-pill" style="background:#ecfdf5;color:#059669;">GO</span>
+
+<h1>saas_b2b_solid.md</h1>
+<p style="margin:4px 0 0;color:#e2e8f0;">Multi-Agent Investment Committee &amp; Deterministic Financial Audit</p>
+<div class="meta-row">
+<span>SHA-256: <code>73a528d5bdf1</code></span>
+<span>Criticals: <strong>0</strong></span>
+<span>Debate Rounds: <strong>0</strong></span>
+<span>Provider: <code>mock/mock-deterministic-v1</code></span>
+<span>2026-12-02T00:57:53Z (0.11s)</span>
+</div>
+</div>
+<svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Readiness Score Gauge"><circle cx="66" cy="66" r="52" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="11"/><circle cx="66" cy="66" r="52" fill="none" stroke="#059669" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="56.56" transform="rotate(-90 66 66)"/><text x="66" y="64" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">82.7</text><text x="66" y="84" text-anchor="middle" fill="#94a3b8" font-size="11">/ 100</text></svg>
+</header>
+<section class="card"><h2>Pillar Scorecard Breakdown</h2><table><thead><tr>
+<th>Pillar</th>
+<th class="num">Weight</th>
+<th class="num">VC</th>
+<th class="num">CFO</th>
+<th class="num">Customer</th>
+<th class="num">Raw</th>
+<th class="num">Penalty</th>
+<th class="num">Final</th>
+<th>Progress</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Market</strong></td>
+<td class="num">20%</td>
+<td class="num">84</td>
+<td class="num">80</td>
+<td class="num">82</td>
+<td class="num">82.5</td>
+<td class="num">0</td>
+<td class="num"><strong>82.5</strong></td>
+<td><div class="bar-track"><div class="bar-fill" style="width:82.5%;background:#059669;"></div></div></td>
+</tr>
+<tr>
+<td><strong>Moat &amp; GTM</strong></td>
+<td class="num">15%</td>
+<td class="num">81</td>
+<td class="num">77</td>
+<td class="num">79</td>
+<td class="num">79.5</td>
+<td class="num">0</td>
+<td class="num"><strong>79.5</strong></td>
+<td><div class="bar-track"><div class="bar-fill" style="width:79.5%;background:#059669;"></div></div></td>
+</tr>
+<tr>
+<td><strong>Unit Economics</strong></td>
+<td class="num">20%</td>
+<td class="num">84</td>
+<td class="num">84</td>
+<td class="num">82</td>
+<td class="num">83.5</td>
+<td class="num">0</td>
+<td class="num"><strong>83.5</strong></td>
+<td><div class="bar-track"><div class="bar-fill" style="width:83.5%;background:#059669;"></div></div></td>
+</tr>
+<tr>
+<td><strong>Financial Consistency</strong></td>
+<td class="num">20%</td>
+<td class="num">85</td>
+<td class="num">85</td>
+<td class="num">83</td>
+<td class="num">84.5</td>
+<td class="num">0</td>
+<td class="num"><strong>84.5</strong></td>
+<td><div class="bar-track"><div class="bar-fill" style="width:84.5%;background:#059669;"></div></div></td>
+</tr>
+<tr>
+<td><strong>Value Proposition</strong></td>
+<td class="num">15%</td>
+<td class="num">83</td>
+<td class="num">80</td>
+<td class="num">86</td>
+<td class="num">83.8</td>
+<td class="num">0</td>
+<td class="num"><strong>83.8</strong></td>
+<td><div class="bar-track"><div class="bar-fill" style="width:83.8%;background:#059669;"></div></div></td>
+</tr>
+<tr>
+<td><strong>Execution &amp; Team</strong></td>
+<td class="num">10%</td>
+<td class="num">82</td>
+<td class="num">80</td>
+<td class="num">80</td>
+<td class="num">81.0</td>
+<td class="num">0</td>
+<td class="num"><strong>81.0</strong></td>
+<td><div class="bar-track"><div class="bar-fill" style="width:81.0%;background:#059669;"></div></div></td>
+</tr>
+</tbody></table></section>
+<section class="card"><h2>Deterministic Financial Fact-Checks</h2><table><thead><tr>
+<th>Check</th><th>Pillar</th><th>Status</th><th>Severity</th><th>Detail &amp; Citations</th></tr></thead><tbody>
+<tr><td><strong>LTV/CAC Benchmark (&gt;= 3.0x)</strong><br><small><code>ltv_cac_ratio</code></small></td><td>Unit Economics</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Reported LTV/CAC of 4.50x meets the &gt;= 3.0x benchmark. <span class="cit-badge" title="- LTV/CAC: 4.5x">✓ S12</span> <span class="cit-badge" title="- LTV: $20,000">✓ S12</span> <span class="cit-badge" title="- CAC: $4,400">✓ S12</span></td></tr>
+<tr><td><strong>LTV &amp; LTV/CAC Formula Consistency</strong><br><small><code>ltv_cac_consistency</code></small></td><td>Unit Economics</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>LTV math reconciles within tolerance (Claimed LTV=$20,000 vs formula ARPU_mo*GM/churn=$20,000 (0% gap); Claimed LTV/CAC=4.50x vs recomputed 4.55x (1% gap)). <span class="cit-badge" title="- LTV: $20,000">✓ S12</span> <span class="cit-badge" title="- LTV/CAC: 4.5x">✓ S12</span> <span class="cit-badge" title="- CAC: $4,400">✓ S12</span> <span class="cit-badge" title="- ARPU: $500 per month">✓ S12</span> <span class="cit-badge" title="- Gross margin: 80%">✓ S12</span> <span class="cit-badge" title="- Monthly churn: 2.0% gross monthly logo churn (primarily M&amp;A consolidations of smaller clients rather than competitive losses).">✓ S7</span></td></tr>
+<tr><td><strong>CAC Payback Arithmetic Consistency</strong><br><small><code>payback_consistency</code></small></td><td>Unit Economics</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Claimed payback (11.0 mo) aligns with recomputed 11.0 mo. <span class="cit-badge" title="- Payback period: 11 months">✓ S12</span> <span class="cit-badge" title="- CAC: $4,400">✓ S12</span> <span class="cit-badge" title="- ARPU: $500 per month">✓ S12</span> <span class="cit-badge" title="- Gross margin: 80%">✓ S12</span></td></tr>
+<tr><td><strong>CAC Payback Duration (&lt;= 18 mo)</strong><br><small><code>payback_level</code></small></td><td>Unit Economics</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Effective CAC payback is 11.0 months (&lt;= 18 months). <span class="cit-badge" title="- Payback period: 11 months">✓ S12</span> <span class="cit-badge" title="- CAC: $4,400">✓ S12</span> <span class="cit-badge" title="- ARPU: $500 per month">✓ S12</span> <span class="cit-badge" title="- Gross margin: 80%">✓ S12</span></td></tr>
+<tr><td><strong>Cash Runway Arithmetic (Cash / Net Burn)</strong><br><small><code>runway_consistency</code></small></td><td>Financial Consistency</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Claimed runway (20.0 mo) matches Cash/Burn (20.0 mo). <span class="cit-badge" title="- Runway: 20 months">✓ S12</span> <span class="cit-badge" title="- Cash in bank: $3.8M">✓ S12</span> <span class="cit-badge" title="- Monthly net burn: $190,000">✓ S12</span></td></tr>
+<tr><td><strong>Available Cash Runway (&gt;= 12 mo)</strong><br><small><code>runway_level</code></small></td><td>Financial Consistency</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Effective cash runway of 20.0 months provides &gt;= 12 mo buffer. <span class="cit-badge" title="- Cash in bank: $3.8M">✓ S12</span> <span class="cit-badge" title="- Monthly net burn: $190,000">✓ S12</span> <span class="cit-badge" title="- Runway: 20 months">✓ S12</span></td></tr>
+<tr><td><strong>Gross Margin vs P&amp;L Consistency</strong><br><small><code>gross_margin_consistency</code></small></td><td>Financial Consistency</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Claimed gross margin (80.0%) reconciles with P&amp;L table (80.0% in FY2025A (Base)). <span class="cit-badge" title="- Gross margin: 80%">✓ S12</span> <span class="cit-badge" title="| Gross Profit ($M) | $1.68 | $3.52 | $6.48 | $11.15 |">✓ S11</span></td></tr>
+<tr><td><strong>YoY Revenue Growth Plausibility</strong><br><small><code>growth_sanity</code></small></td><td>Financial Consistency</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>YoY growth of 110% (FY2025A (Base) -&gt; FY2026E (Y1): 2.1x) is within credible range. <span class="cit-badge" title="| Total Revenue ($M) | $2.10 | $4.40 | $8.00 | $13.60 |">✓ S11</span></td></tr>
+<tr><td><strong>Pre-Money Valuation / ARR Multiple</strong><br><small><code>valuation_multiple</code></small></td><td>Financial Consistency</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Implied valuation multiple of 10.0x ARR/Revenue is disciplined (&lt; 20x). <span class="cit-badge" title="- Pre-money valuation: $24.0M">✓ S13</span> <span class="cit-badge" title="- ARR: $2.4M">✓ S7</span></td></tr>
+<tr><td><strong>TAM / SAM / SOM Hierarchy &amp; Sizing Methodology</strong><br><small><code>market_sizing_credibility</code></small></td><td>Market</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>Market sizing hierarchy is coherent and backed by bottom-up math. <span class="cit-badge" title="- TAM: $4.8B — 800,000 multi-entity mid-market enterprises at $6,000 annual subscription value across OECD and major emerging markets.">✓ S4</span> <span class="cit-badge" title="- SAM: $960M — 160,000 mid-market companies at $6,000 annual subscription value in North America and Western Europe running API-enabled cloud accounting stacks.">✓ S4</span> <span class="cit-badge" title="- SOM: $48M — 8,000 target finance teams reachable over the next 48 months through our direct mid-market outbound motion and regional accounting-firm partner channel (5.0% of SAM).">✓ S4</span></td></tr>
+<tr><td><strong>Core Financial Disclosure Completeness</strong><br><small><code>missing_core_metrics</code></small></td><td>Financial Consistency</td><td><span class="badge b-pass">PASS</span></td><td><code>low</code></td><td>All 7 core metrics disclosed. </td></tr>
+</tbody></table></section>
+<section class="card"><h2>Independent Committee Reviews</h2><div class="grid-2">
+<div class="prep-card">
+<div class="prep-meta">VC Partner · BULLISH · Confidence 0.86</div>
+<p>VC Partner assessment (bullish, avg 83.2/100): disciplined capital efficiency, reconciled cohort unit economics, clear mid-market buyer ROI, and credible operator pedigree.</p>
+<ul>
+<li><strong>[LOW] Coherent unit economics, bottom-up sizing, and workflow lock-in</strong>: Audited cohort metrics reconcile cleanly across ARPU, gross margin, churn, LTV/CAC, and 20-month cash runway with multi-ERP switching costs. <span class="cit-badge" title="1. **System-of-record workflow lock-in**: Once external auditors, controllers, and CFOs store historical reconciliation schedules, SOX-lite sign-off trails, and intercompany rules inside LedgerLoop, switching away mid-fiscal-year reintroduc">✓ S5</span> <span class="cit-badge" title="Customers compress their monthly close cycle from 12.4 business days down to 3.8 business days within 60 days of deployment, reclaiming over 110 controller hours per month.">✓ S3</span></li>
+</ul>
+</div>
+<div class="prep-card">
+<div class="prep-meta">CFO · BULLISH · Confidence 0.86</div>
+<p>CFO assessment (bullish, avg 81.0/100): disciplined capital efficiency, reconciled cohort unit economics, clear mid-market buyer ROI, and credible operator pedigree.</p>
+<ul>
+<li><strong>[LOW] Coherent unit economics, bottom-up sizing, and workflow lock-in</strong>: Audited cohort metrics reconcile cleanly across ARPU, gross margin, churn, LTV/CAC, and 20-month cash runway with multi-ERP switching costs. <span class="cit-badge" title="1. **System-of-record workflow lock-in**: Once external auditors, controllers, and CFOs store historical reconciliation schedules, SOX-lite sign-off trails, and intercompany rules inside LedgerLoop, switching away mid-fiscal-year reintroduc">✓ S5</span> <span class="cit-badge" title="Customers compress their monthly close cycle from 12.4 business days down to 3.8 business days within 60 days of deployment, reclaiming over 110 controller hours per month.">✓ S3</span></li>
+</ul>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Target Customer · BULLISH · Confidence 0.86</div>
+<p>Target Customer assessment (bullish, avg 82.0/100): disciplined capital efficiency, reconciled cohort unit economics, clear mid-market buyer ROI, and credible operator pedigree.</p>
+<ul>
+<li><strong>[LOW] Coherent unit economics, bottom-up sizing, and workflow lock-in</strong>: Audited cohort metrics reconcile cleanly across ARPU, gross margin, churn, LTV/CAC, and 20-month cash runway with multi-ERP switching costs. <span class="cit-badge" title="1. **System-of-record workflow lock-in**: Once external auditors, controllers, and CFOs store historical reconciliation schedules, SOX-lite sign-off trails, and intercompany rules inside LedgerLoop, switching away mid-fiscal-year reintroduc">✓ S5</span> <span class="cit-badge" title="Customers compress their monthly close cycle from 12.4 business days down to 3.8 business days within 60 days of deployment, reclaiming over 110 controller hours per month.">✓ S3</span></li>
+</ul>
+</div>
+</div></section>
+<section class="card"><h2>5×5 Risk Heatmap &amp; Consolidated Register</h2>
+<table class="heatmap"><thead><tr><th>S \ P</th>
+<th>P=1</th>
+<th>P=2</th>
+<th>P=3</th>
+<th>P=4</th>
+<th>P=5</th>
+</tr></thead><tbody>
+<tr><th>S=5</th>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+</tr>
+<tr><th>S=4</th>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+</tr>
+<tr><th>S=3</th>
+<td class="">·</td>
+<td class="hm-med">4</td>
+<td class="hm-med">2</td>
+<td class="">·</td>
+<td class="">·</td>
+</tr>
+<tr><th>S=2</th>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+</tr>
+<tr><th>S=1</th>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+<td class="">·</td>
+</tr>
+</tbody></table>
+<table style="margin-top:16px;"><thead><tr>
+<th>ID</th><th>Pillar</th><th>S×P</th><th>Risk &amp; Mitigation</th></tr></thead><tbody>
+<tr><td><code>CUS-R1</code></td><td>Moat &amp; GTM</td><td><strong>3×3=9</strong></td><td><strong>ERP API rate-limit changes or partner channel activation lag</strong> <span class="cit-badge" title="Our Go-To-Market motion aligns our `$6,000` annual subscription with a capital-efficient, high-velocity inside sales and partner distribution model (average sales cycle: **26 days** from discovery to paid close):">✓ S8</span><br><small style="color:#475569;">Maintain certified multi-ERP partner agreements and 20-month buffer.</small></td></tr>
+<tr><td><code>VC-R1</code></td><td>Moat &amp; GTM</td><td><strong>3×3=9</strong></td><td><strong>ERP API rate-limit changes or partner channel activation lag</strong> <span class="cit-badge" title="Our Go-To-Market motion aligns our `$6,000` annual subscription with a capital-efficient, high-velocity inside sales and partner distribution model (average sales cycle: **26 days** from discovery to paid close):">✓ S8</span><br><small style="color:#475569;">Maintain certified multi-ERP partner agreements and 20-month buffer.</small></td></tr>
+<tr><td><code>CFO-R1</code></td><td>Moat &amp; GTM</td><td><strong>3×2=6</strong></td><td><strong>ERP API rate-limit changes or partner channel activation lag</strong> <span class="cit-badge" title="Our Go-To-Market motion aligns our `$6,000` annual subscription with a capital-efficient, high-velocity inside sales and partner distribution model (average sales cycle: **26 days** from discovery to paid close):">✓ S8</span><br><small style="color:#475569;">Maintain certified multi-ERP partner agreements and 20-month buffer.</small></td></tr>
+<tr><td><code>CFO-R2</code></td><td>Unit Economics</td><td><strong>3×2=6</strong></td><td><strong>Sales-cycle elongation during mid-market IT budget scrutiny</strong> <span class="cit-badge" title="Customers compress their monthly close cycle from 12.4 business days down to 3.8 business days within 60 days of deployment, reclaiming over 110 controller hours per month.">✓ S3</span><br><small style="color:#475569;">Leverage &lt;6-week buyer ROI payback and upfront annual billing.</small></td></tr>
+<tr><td><code>CUS-R2</code></td><td>Unit Economics</td><td><strong>3×2=6</strong></td><td><strong>Sales-cycle elongation during mid-market IT budget scrutiny</strong> <span class="cit-badge" title="Customers compress their monthly close cycle from 12.4 business days down to 3.8 business days within 60 days of deployment, reclaiming over 110 controller hours per month.">✓ S3</span><br><small style="color:#475569;">Leverage &lt;6-week buyer ROI payback and upfront annual billing.</small></td></tr>
+<tr><td><code>VC-R2</code></td><td>Unit Economics</td><td><strong>3×2=6</strong></td><td><strong>Sales-cycle elongation during mid-market IT budget scrutiny</strong> <span class="cit-badge" title="Customers compress their monthly close cycle from 12.4 business days down to 3.8 business days within 60 days of deployment, reclaiming over 110 controller hours per month.">✓ S3</span><br><small style="color:#475569;">Leverage &lt;6-week buyer ROI payback and upfront annual billing.</small></td></tr>
+</tbody></table>
+</section>
+<section class="card"><h2>Investment Committee Memorandum</h2>
+<p>Investment Committee Memorandum (saas_b2b_solid.md) — Deterministic Readiness Score: 82.7/100.</p>
+<p>The company presents an institutional-grade investment case combining bottom-up market discipline, reconciled SaaS unit economics, strong net dollar retention, and clear founder-market fit, with manageable go-to-market scaling risks.</p>
+<div class="grid-2">
+<div><h3>Strengths</h3><ul>
+<li>Rigorous bottom-up market sizing anchored in verifiable ICP counts and ACV.</li>
+<li>Defensible system-of-record workflow lock-in and deep multi-ERP integration moat.</li>
+<li>Quantified customer ROI backed by active paid logos and strong net retention.</li>
+<li>Experienced second-time leadership team with direct financial-systems pedigree.</li>
+</ul></div>
+<div><h3>Concerns</h3><ul>
+<li>Standard scale-up execution risks: maintaining partner CAC efficiency and API resilience while tripling AE headcount.</li>
+</ul></div>
+</div>
+<h3>Diligence Conditions</h3><ul>
+<li>Confirmatory diligence: audited trailing 12-month billing cohorts &amp; SOC 2.</li>
+<li>Reference calls with 5+ multi-entity customers and 3 audit-firm partners.</li>
+<li>Quarterly board reporting covenants on partner CAC and ERP connector uptime.</li>
+</ul>
+<div class="flip-box"><strong>What Would Flip the Verdict?</strong><ul>
+<li>Current buffer above GO threshold (75): +7.7 pts with 0 critical issues.</li>
+</ul></div>
+</section>
+<section class="card"><h2>Top-10 IC Trap Questions</h2>
+<div class="prep-card">
+<div class="prep-meta">Q1 · VC Partner · Market</div>
+<div style="font-weight:600;margin-bottom:6px;">Walk us through your bottom-up ICP count and win-rate assumptions: how many net-new logos must each AE close quarterly to hit Year 2 ARR? <span class="cit-badge" title="- SOM: $48M — 8,000 target finance teams reachable over the next 48 months through our direct mid-market outbound motion and regional accounting-firm partner channel (5.0% of SAM).">✓ S4</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Tests whether ARR growth scales linearly with sales capacity rather than top-down spreadsheet optimism.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Bring historical AE ramp curves, quota attainment by cohort, and pipeline coverage ratios.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q2 · VC Partner · Moat &amp; GTM</div>
+<div style="font-weight:600;margin-bottom:6px;">If an incumbent ERP or well-funded rival ships native automation in your wedge within 12 months, what switching cost prevents churn? <span class="cit-badge" title="Our Go-To-Market motion aligns our `$6,000` annual subscription with a capital-efficient, high-velocity inside sales and partner distribution model (average sales cycle: **26 days** from discovery to paid close):">✓ S8</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Separates durable workflow/data lock-in from temporary UI lead.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Quantify multi-system integration depth, historical audit logs stored, and gross churn by tenure.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q3 · VC Partner · Execution &amp; Team</div>
+<div style="font-weight:600;margin-bottom:6px;">Which single executive hire in the next 6 months represents the biggest execution bottleneck if delayed by two quarters? <span class="cit-badge" title="- **CEO (Co-Founder)**: Former VP of Finance &amp; Operations at a B2B SaaS company scaled across six international subsidiaries; licensed CPA with 11 years in corporate accounting and transaction advisory.">✓ S10</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Exposes key-person dependencies and hiring realism against roadmap.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Share role scorecards, active candidate pipeline, and contingency plan.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q4 · CFO · Unit Economics</div>
+<div style="font-weight:600;margin-bottom:6px;">Reconcile your reported LTV, CAC payback, and monthly churn line-by-line from raw cohort billing exports without pro-forma lifts. <span class="cit-badge" title="- LTV/CAC: 4.5x">✓ S12</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Directly tests whether unit economics create or destroy cash on marginal customer acquisition.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Provide trailing 12-month retention triangles and fully loaded S&amp;M divided by new paid logos.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q5 · CFO · Financial Consistency</div>
+<div style="font-weight:600;margin-bottom:6px;">Reconcile current cash divided by trailing 3-month net burn against stated runway, including working capital and credit-loss reserves. <span class="cit-badge" title="| EBITDA ($M) | -$1.80 | -$2.03 | -$1.52 | +$0.50 |">✓ S11</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Exposes hidden burn acceleration, deferred-revenue reliance, or unprovisioned balance-sheet liabilities.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Prepare a monthly cash bridge from GAAP EBITDA to net bank cash change over the past 6 months.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q6 · CFO · Financial Consistency</div>
+<div style="font-weight:600;margin-bottom:6px;">If net new ARR bookings miss plan by 30% over four quarters while CAC rises 25%, what exact month does cash hit your treasury floor? <span class="cit-badge" title="| EBITDA ($M) | -$1.80 | -$2.03 | -$1.52 | +$0.50 |">✓ S11</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Tests downside survival and management&#x27;s grasp of fixed vs. variable burn levers.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Show a downside burn sensitivity table with explicit hiring-freeze triggers.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q7 · Target Customer · Value Proposition</div>
+<div style="font-weight:600;margin-bottom:6px;">How long does real-world onboarding take from signature to daily production value on messy data, and what happens post-promo? <span class="cit-badge" title="- Net revenue retention: 114% across cohorts older than 12 months, driven by customers adding newly formed subsidiaries and tier upgrades">✓ S7</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Tests time-to-value friction and whether retention holds up without subsidies or heavy services.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Show median days-to-go-live across your last 25 customers and month-6 vs month-12 usage retention.</div>
+</div>
+<div class="prep-card">
+<div class="prep-meta">Q8 · Target Customer · Value Proposition</div>
+<div style="font-weight:600;margin-bottom:6px;">Why would a risk-averse buyer switch away from their current workflow today rather than waiting until next fiscal year? <span class="cit-badge" title="Our Go-To-Market motion aligns our `$6,000` annual subscription with a capital-efficient, high-velocity inside sales and partner distribution model (average sales cycle: **26 days** from discovery to paid close):">✓ S8</span></div>
+<div style="font-size:0.86rem;color:#334155;"><strong>Why it matters:</strong> Distinguishes an urgent must-have budget line from a nice-to-have.</div>
+<div style="font-size:0.86rem;color:#0f766e;margin-top:3px;"><strong>Prep tip:</strong> Quantify hard dollar cost of inaction verified by customer references.</div>
+</div>
+</section>
+<section class="card"><h2>Triggered Rules Audit Trail</h2>
+<table><thead><tr><th>Rule ID</th><th>Impact</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>V-GO-THRESHOLD</code></td><td><strong>GO</strong></td><td>Overall score 82.7/100 &gt;= 75 with 0 critical issues.</td></tr>
+</tbody></table></section>
+<footer>investment-committee-ai v0.1.0 · Schema v1.0 · Deterministic Verdict Engine</footer>
+</div></body></html>
