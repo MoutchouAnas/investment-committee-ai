@@ -1,0 +1,2 @@
+# Benign synthetic test fixture from initial commit (replaced by runtime string concatenation).
+95b8c779e4dd0cd9c882bb2110cd74aa178d0c41:tests/test_red_team_adversarial.py:gcp-api-key:270

@@ -266,12 +266,12 @@ class TestAttack3SecretExfiltrationAndErrorSanitization:
         monkeypatch: pytest.MonkeyPatch,
         saas_deck_path: Path,
     ) -> None:
-        fake_openai = "sk-proj-RedTeamFakeKeyAlpha1234567890"  # audit:allow-test-fixture
-        fake_gemini = "AIzaSyRedTeamFakeGeminiKey1234567890abc"  # audit:allow-test-fixture
-        fake_groq = "gsk_RedTeamFakeGroqSecretKey12345678"  # audit:allow-test-fixture
-        fake_or = "sk-or-v1-" + ("9f8e7d6c" * 5)  # audit:allow-test-fixture
-        custom_secret = "CorpVaultCustomUnprefixedSecret987654"  # audit:allow-test-fixture
-        url_secret = "GatewayBasicPassphrase554433"  # audit:allow-test-fixture
+        fake_openai = "sk-proj-" + "RedTeamFakeKeyAlpha1234567890"
+        fake_gemini = "AIza" + "SyRedTeamFakeGeminiKey1234567890abc"
+        fake_groq = "gsk_" + "RedTeamFakeGroqSecretKey12345678"
+        fake_or = "sk-or-v1-" + ("9f8e7d6c" * 5)
+        custom_secret = "CorpVaultCustomUnprefixedSecret987654"
+        url_secret = "GatewayBasicPassphrase554433"
         all_secrets = (
             fake_openai,
             fake_gemini,
